@@ -1,2 +1,39 @@
-# campus-library-system
-Campus Library System in Java with PostgreSQL schema - books, members, issue/return and late fines
+# Campus Library System
+
+A Java library management system for BCA/BTech DBMS and Java projects — manage books and members, issue and return books, and calculate late fines. Includes a PostgreSQL database schema.
+
+By **Rishab Kumar** — final-year BCA student, CIMAGE Professional College, Patna.
+
+## Features
+- Add, search and list books
+- Register library members
+- Issue a book to a member (with availability check)
+- Return a book with automatic late-fine calculation (₹5/day after 14 days)
+- PostgreSQL schema with primary/foreign keys and constraints
+
+## Tech stack
+- Java (OOP: classes, encapsulation, collections)
+- PostgreSQL (schema in `sql/schema.sql`)
+
+## Run the demo (no database needed)
+```bash
+cd src
+javac Main.java Library.java Book.java Member.java
+java Main
+```
+
+## Database setup
+```bash
+psql -U postgres -d library_db -f sql/schema.sql
+```
+
+## Project structure
+```
+src/   Java source (Book, Member, Library, Main)
+sql/   PostgreSQL schema + sample data
+```
+
+## Future scope
+- JDBC connection to PostgreSQL
+- Login for librarian/member roles
+- Book reservation queue
