@@ -11,7 +11,7 @@ public class Main {
         System.out.println("Search 'java': " + library.searchBooks("java"));
         boolean issued = library.issueBook(1, 101, LocalDate.of(2026, 12, 1));
         System.out.println("Issued book 1: " + issued);
-        int fine = library.returnBook(1, LocalDate.of(2026, 12, 20)); // 19 days -> 5 late days
+        int fine = library.returnBook(1, LocalDate.of(2026, 12, 20));
         System.out.println("Return fine: Rs." + fine);
         assert fine == 25;
         library.allBooks().forEach(System.out::println);

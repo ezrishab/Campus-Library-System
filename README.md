@@ -37,3 +37,10 @@ sql/   PostgreSQL schema + sample data
 - JDBC connection to PostgreSQL
 - Login for librarian/member roles
 - Book reservation queue
+
+## Author
+
+**Rishab Kumar** — final-year BCA student, CIMAGE Professional College, Patna (2024–2027). Open to internships and entry-level IT roles.
+
+- GitHub: https://github.com/ezrishab
+- LinkedIn: https://www.linkedin.com/in/ezrishab/

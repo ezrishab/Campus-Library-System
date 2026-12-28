@@ -1,4 +1,3 @@
--- Library Management System — PostgreSQL schema
 CREATE TABLE members (
     id          SERIAL PRIMARY KEY,
     name        VARCHAR(100) NOT NULL,
@@ -30,7 +29,6 @@ INSERT INTO books (title, author, total_copies) VALUES
     ('Database System Concepts', 'Silberschatz', 2),
     ('Operating System Concepts', 'Silberschatz', 2);
 
--- Books currently issued
 SELECT b.title, m.name, i.issued_on
 FROM issues i
 JOIN books b ON b.id = i.book_id

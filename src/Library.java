@@ -4,11 +4,11 @@ import java.util.*;
 
 public class Library {
     static final int LOAN_DAYS = 14;
-    static final int FINE_PER_DAY = 5; // rupees
+    static final int FINE_PER_DAY = 5;
 
     private final Map<Integer, Book> books = new LinkedHashMap<>();
     private final Map<Integer, Member> members = new LinkedHashMap<>();
-    private final Map<Integer, LocalDate> issueDates = new HashMap<>(); // bookId -> issue date
+    private final Map<Integer, LocalDate> issueDates = new HashMap<>();
 
     public void addBook(Book book) { books.put(book.getId(), book); }
     public void addMember(Member member) { members.put(member.getId(), member); }
@@ -30,7 +30,6 @@ public class Library {
         return true;
     }
 
-    /** Returns the late fine in rupees, or -1 if the book was not issued. */
     public int returnBook(int bookId, LocalDate returnDate) {
         Book book = books.get(bookId);
         if (book == null || !book.isIssued()) return -1;
