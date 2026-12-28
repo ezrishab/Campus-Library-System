@@ -6,6 +6,8 @@ By **Rishab Kumar** — final-year BCA student, CIMAGE Professional College, Pat
 
 ## Features
 - Add, search and list books
+- Search books by author name
+- List overdue books and count available books
 - Register library members
 - Issue a book to a member (with availability check)
 - Return a book with automatic late-fine calculation (₹5/day after 14 days)

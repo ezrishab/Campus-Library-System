@@ -39,5 +39,26 @@ public class Library {
         return days <= LOAN_DAYS ? 0 : (int) (days - LOAN_DAYS) * FINE_PER_DAY;
     }
 
+    public List<Book> searchByAuthor(String author) {
+        List<Book> result = new ArrayList<>();
+        for (Book b : books.values())
+            if (b.getAuthor().toLowerCase().contains(author.toLowerCase()))
+                result.add(b);
+        return result;
+    }
+
+    public List<Book> overdueBooks(LocalDate today) {
+        List<Book> result = new ArrayList<>();
+        for (Map.Entry<Integer, LocalDate> entry : issueDates.entrySet()) {
+            long days = ChronoUnit.DAYS.between(entry.getValue(), today);
+            if (days > LOAN_DAYS) result.add(books.get(entry.getKey()));
+        }
+        return result;
+    }
+
+    public long availableCount() {
+        return books.values().stream().filter(b -> !b.isIssued()).count();
+    }
+
     public Collection<Book> allBooks() { return books.values(); }
 }
