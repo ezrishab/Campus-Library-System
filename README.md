@@ -1,8 +1,8 @@
 # Campus Library System
 
-A Java library management system for BCA/BTech DBMS and Java projects — manage books and members, issue and return books, and calculate late fines. Includes a PostgreSQL database schema.
+A Java library management system for BCA/BTech DBMS and Java projects — manage books and members, issue and return books, reserve issued books in a first-in first-out queue, and calculate late fines. Includes a PostgreSQL database schema.
 
-By **Rishab Kumar** — final-year BCA student, CIMAGE Professional College, Patna.
+By **Rishab Kumar** (ezrishab) — final-year BCA student, CIMAGE Professional College, Patna.
 
 ## Features
 - Add, search and list books
@@ -10,9 +10,10 @@ By **Rishab Kumar** — final-year BCA student, CIMAGE Professional College, Pat
 - List overdue books and count available books
 - Register library members
 - Issue a book to a member (with availability check)
+- Reserve an issued book: members join a FIFO reservation queue, duplicate reservations are rejected, and after return the book is held for the first member in the queue
 - Return a book with automatic late-fine calculation (₹5/day after 14 days)
 - PostgreSQL schema with primary/foreign keys and constraints
-- Plain-Java tests for issue/return rules, fine boundary and overdue checks (`src/LibraryTest.java`)
+- Plain-Java tests for issue/return rules, reservation queue order, fine boundary and overdue checks (`src/LibraryTest.java`)
 
 ## Tech stack
 - Java (OOP: classes, encapsulation, collections)
@@ -46,11 +47,13 @@ sql/   PostgreSQL schema + sample data
 ## Future scope
 - JDBC connection to PostgreSQL
 - Login for librarian/member roles
-- Book reservation queue
 
 ## Author
 
-**Rishab Kumar** — final-year BCA student, CIMAGE Professional College, Patna (2024–2027). Open to internships and entry-level IT roles.
+**Rishab Kumar** (ezrishab) — Final-Year BCA student at CIMAGE Professional College, Patna, India (2024–2027), building with Flutter, Java, React and Python. Open to internships and entry-level IT roles.
 
 - GitHub: https://github.com/ezrishab
 - LinkedIn: https://www.linkedin.com/in/ezrishab/
+- Instagram: https://www.instagram.com/ezrishab/
+- Portfolio: https://ezrishab.github.io/
+- Google Developer: https://g.dev/ezrishab

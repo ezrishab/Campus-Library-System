@@ -9,6 +9,7 @@ public class Library {
     private final Map<Integer, Book> books = new LinkedHashMap<>();
     private final Map<Integer, Member> members = new LinkedHashMap<>();
     private final Map<Integer, LocalDate> issueDates = new HashMap<>();
+    private final Map<Integer, Queue<Integer>> reservations = new HashMap<>();
 
     public void addBook(Book book) { books.put(book.getId(), book); }
     public void addMember(Member member) { members.put(member.getId(), member); }
@@ -25,6 +26,11 @@ public class Library {
     public boolean issueBook(int bookId, int memberId, LocalDate date) {
         Book book = books.get(bookId);
         if (book == null || !members.containsKey(memberId) || book.isIssued()) return false;
+        Queue<Integer> queue = reservations.get(bookId);
+        if (queue != null && !queue.isEmpty()) {
+            if (queue.peek() != memberId) return false;
+            queue.poll();
+        }
         book.setIssued(true);
         issueDates.put(bookId, date);
         return true;
@@ -37,6 +43,25 @@ public class Library {
         book.setIssued(false);
         issueDates.remove(bookId);
         return days <= LOAN_DAYS ? 0 : (int) (days - LOAN_DAYS) * FINE_PER_DAY;
+    }
+
+    public boolean reserveBook(int bookId, int memberId) {
+        Book book = books.get(bookId);
+        if (book == null || !members.containsKey(memberId) || !book.isIssued()) return false;
+        Queue<Integer> queue = reservations.computeIfAbsent(bookId, k -> new ArrayDeque<>());
+        if (queue.contains(memberId)) return false;
+        queue.add(memberId);
+        return true;
+    }
+
+    public List<Integer> reservationQueue(int bookId) {
+        Queue<Integer> queue = reservations.get(bookId);
+        return queue == null ? List.of() : List.copyOf(queue);
+    }
+
+    public int nextReservation(int bookId) {
+        Queue<Integer> queue = reservations.get(bookId);
+        return queue == null || queue.isEmpty() ? -1 : queue.peek();
     }
 
     public List<Book> searchByAuthor(String author) {

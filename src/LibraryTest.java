@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.util.List;
 
 public class LibraryTest {
     private static Library sampleLibrary() {
@@ -6,6 +7,8 @@ public class LibraryTest {
         library.addBook(new Book(1, "Java: The Complete Reference", "Herbert Schildt"));
         library.addBook(new Book(2, "Database System Concepts", "Silberschatz"));
         library.addMember(new Member(101, "Rishab Kumar"));
+        library.addMember(new Member(102, "Member Two"));
+        library.addMember(new Member(103, "Member Three"));
         return library;
     }
 
@@ -17,11 +20,22 @@ public class LibraryTest {
         assert library.searchByAuthor("silberschatz").size() == 1 : "author search should match";
         assert library.availableCount() == 2 : "both books start available";
 
+        assert !library.reserveBook(1, 102) : "available book needs no reservation";
         assert !library.issueBook(99, 101, issuedOn) : "unknown book cannot be issued";
         assert !library.issueBook(1, 999, issuedOn) : "unknown member cannot borrow";
         assert library.issueBook(1, 101, issuedOn) : "available book should issue";
         assert !library.issueBook(1, 101, issuedOn) : "issued book cannot issue twice";
         assert library.availableCount() == 1 : "one book remains available";
+
+        assert library.reserveBook(1, 102) : "issued book can be reserved";
+        assert library.reserveBook(1, 103) : "second member joins the queue";
+        assert !library.reserveBook(1, 102) : "duplicate reservation is rejected";
+        assert !library.reserveBook(99, 102) : "unknown book cannot be reserved";
+        assert !library.reserveBook(1, 999) : "unknown member cannot reserve";
+        assert library.reservationQueue(1).equals(List.of(102, 103))
+            : "reservations keep first-in first-out order";
+        assert library.nextReservation(1) == 102 : "first in queue is next";
+        assert library.nextReservation(2) == -1 : "no queue means no next reservation";
 
         assert library.overdueBooks(issuedOn.plusDays(14)).isEmpty()
             : "day 14 is still within the loan period";
@@ -32,6 +46,15 @@ public class LibraryTest {
             : "returning on day 14 has no fine";
         assert library.returnBook(1, issuedOn.plusDays(20)) == -1
             : "a returned book cannot be returned again";
+
+        assert !library.issueBook(1, 103, issuedOn.plusDays(15))
+            : "book is held for the first member in the queue";
+        assert library.issueBook(1, 102, issuedOn.plusDays(15))
+            : "first member in queue can borrow after return";
+        assert library.reservationQueue(1).equals(List.of(103))
+            : "borrowing removes the member from the queue";
+        assert library.returnBook(1, issuedOn.plusDays(16)) == 0
+            : "queued borrower returns on time with no fine";
 
         assert library.issueBook(2, 101, issuedOn) : "second book should issue";
         assert library.returnBook(2, issuedOn.plusDays(15)) == 5
