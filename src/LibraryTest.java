@@ -109,6 +109,32 @@ public class LibraryTest {
         assert library.booksIssuedTo(101).isEmpty() : "returned books leave the loan list";
         assert library.dueDate(2) == null : "due date clears after return";
 
+        Library limitLibrary = new Library();
+        for (int i = 1; i <= 4; i++)
+            limitLibrary.addBook(new Book(i, "Book " + i, "Author " + i));
+        limitLibrary.addMember(new Member(201, "Limit Member"));
+        assert limitLibrary.canBorrow(201) : "new member can borrow";
+        assert limitLibrary.remainingBorrowLimit(201) == 3
+            : "new member can borrow three books";
+        assert !limitLibrary.canBorrow(999) : "unknown member cannot borrow";
+        assert limitLibrary.remainingBorrowLimit(999) == -1
+            : "unknown member has no borrow limit";
+        assert limitLibrary.issueBook(1, 201, issuedOn) : "first book issues";
+        assert limitLibrary.issueBook(2, 201, issuedOn) : "second book issues";
+        assert limitLibrary.remainingBorrowLimit(201) == 1
+            : "one borrow slot remains";
+        assert limitLibrary.issueBook(3, 201, issuedOn) : "third book issues";
+        assert !limitLibrary.canBorrow(201) : "member at the limit cannot borrow more";
+        assert limitLibrary.remainingBorrowLimit(201) == 0
+            : "no borrow slots remain at the limit";
+        assert !limitLibrary.issueBook(4, 201, issuedOn)
+            : "fourth book is blocked by the borrow limit";
+        assert limitLibrary.returnBook(1, issuedOn.plusDays(1)) == 0
+            : "returning a book frees a borrow slot";
+        assert limitLibrary.canBorrow(201) : "member can borrow again after return";
+        assert limitLibrary.issueBook(4, 201, issuedOn.plusDays(1))
+            : "fourth book issues after a return";
+
         System.out.println("All LibraryTest checks passed.");
     }
 }

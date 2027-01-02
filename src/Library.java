@@ -5,6 +5,7 @@ import java.util.*;
 public class Library {
     static final int LOAN_DAYS = 14;
     static final int FINE_PER_DAY = 5;
+    static final int MAX_BOOKS_PER_MEMBER = 3;
 
     private final Map<Integer, Book> books = new LinkedHashMap<>();
     private final Map<Integer, Member> members = new LinkedHashMap<>();
@@ -27,6 +28,7 @@ public class Library {
     public boolean issueBook(int bookId, int memberId, LocalDate date) {
         Book book = books.get(bookId);
         if (book == null || !members.containsKey(memberId) || book.isIssued()) return false;
+        if (!canBorrow(memberId)) return false;
         Queue<Integer> queue = reservations.get(bookId);
         if (queue != null && !queue.isEmpty()) {
             if (queue.peek() != memberId) return false;
@@ -120,6 +122,16 @@ public class Library {
             if (fine > 0) total += fine;
         }
         return total;
+    }
+
+    public boolean canBorrow(int memberId) {
+        return members.containsKey(memberId)
+            && booksIssuedTo(memberId).size() < MAX_BOOKS_PER_MEMBER;
+    }
+
+    public int remainingBorrowLimit(int memberId) {
+        if (!members.containsKey(memberId)) return -1;
+        return Math.max(0, MAX_BOOKS_PER_MEMBER - booksIssuedTo(memberId).size());
     }
 
     public long availableCount() {
