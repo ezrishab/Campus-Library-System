@@ -113,6 +113,15 @@ public class Library {
         return days <= LOAN_DAYS ? 0 : (int) (days - LOAN_DAYS) * FINE_PER_DAY;
     }
 
+    public int totalFineDue(int memberId, LocalDate today) {
+        int total = 0;
+        for (Book book : booksIssuedTo(memberId)) {
+            int fine = currentFine(book.getId(), today);
+            if (fine > 0) total += fine;
+        }
+        return total;
+    }
+
     public long availableCount() {
         return books.values().stream().filter(b -> !b.isIssued()).count();
     }

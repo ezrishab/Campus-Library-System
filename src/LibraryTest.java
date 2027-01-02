@@ -93,7 +93,16 @@ public class LibraryTest {
         assert library.returnBook(1, issuedOn.plusDays(46)) == 0
             : "queued borrower returns the renewed book on time";
 
+        assert library.issueBook(1, 101, issuedOn) : "first book issues for total fine checks";
         assert library.issueBook(2, 101, issuedOn) : "second book should issue";
+        assert library.totalFineDue(101, issuedOn.plusDays(14)) == 0
+            : "no total fine on the due date";
+        assert library.totalFineDue(101, issuedOn.plusDays(16)) == 20
+            : "two books two days late total Rs.20";
+        assert library.totalFineDue(102, issuedOn.plusDays(16)) == 0
+            : "member with no loans owes no fine";
+        assert library.returnBook(1, issuedOn.plusDays(16)) == 10
+            : "first book returns with a Rs.10 fine";
         assert library.returnBook(2, issuedOn.plusDays(15)) == 5
             : "one late day costs Rs.5";
         assert library.availableCount() == 2 : "all books are back";
