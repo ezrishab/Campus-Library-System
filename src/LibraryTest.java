@@ -135,6 +135,26 @@ public class LibraryTest {
         assert limitLibrary.issueBook(4, 201, issuedOn.plusDays(1))
             : "fourth book issues after a return";
 
+        Library cancelLibrary = sampleLibrary();
+        assert cancelLibrary.issueBook(1, 101, issuedOn)
+            : "book issues for reservation cancel checks";
+        assert cancelLibrary.reserveBook(1, 102) : "first member reserves";
+        assert cancelLibrary.reserveBook(1, 103) : "second member reserves";
+        assert !cancelLibrary.cancelReservation(1, 101)
+            : "member not in queue cannot cancel";
+        assert !cancelLibrary.cancelReservation(99, 102)
+            : "unknown book has no reservation to cancel";
+        assert cancelLibrary.cancelReservation(1, 102)
+            : "first member cancels their reservation";
+        assert cancelLibrary.reservationQueue(1).equals(List.of(103))
+            : "remaining queue keeps its order after cancel";
+        assert cancelLibrary.nextReservation(1) == 103
+            : "next member moves to the front after cancel";
+        assert cancelLibrary.returnBook(1, issuedOn.plusDays(1)) == 0
+            : "book returns after cancel checks";
+        assert cancelLibrary.issueBook(1, 103, issuedOn.plusDays(2))
+            : "new front of queue can borrow after return";
+
         System.out.println("All LibraryTest checks passed.");
     }
 }

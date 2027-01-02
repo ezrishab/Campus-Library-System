@@ -69,6 +69,12 @@ public class Library {
         return queue == null || queue.isEmpty() ? -1 : queue.peek();
     }
 
+    public boolean cancelReservation(int bookId, int memberId) {
+        Queue<Integer> queue = reservations.get(bookId);
+        if (queue == null) return false;
+        return queue.remove(memberId);
+    }
+
     public List<Book> searchByAuthor(String author) {
         List<Book> result = new ArrayList<>();
         for (Book b : books.values())

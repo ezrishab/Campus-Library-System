@@ -16,6 +16,7 @@ By **Rishab Kumar** (ezrishab) — final-year BCA student, CIMAGE Professional C
 - Renew an issued book for another 14 days when nobody has reserved it, and check the fine due so far before returning
 - See a member's total fine due across all their overdue books in one call
 - Member borrow limit: each member can hold at most 3 books at a time; `canBorrow` and `remainingBorrowLimit` check the limit before issuing
+- Cancel a reservation with `cancelReservation` — the rest of the FIFO queue keeps its order and the next member moves to the front
 - PostgreSQL schema with primary/foreign keys and constraints
 - Plain-Java tests for issue/return rules, reservation queue order, fine boundary and overdue checks (`src/LibraryTest.java`)
 
