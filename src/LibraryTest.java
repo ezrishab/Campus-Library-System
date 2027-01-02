@@ -26,6 +26,13 @@ public class LibraryTest {
         assert library.issueBook(1, 101, issuedOn) : "available book should issue";
         assert !library.issueBook(1, 101, issuedOn) : "issued book cannot issue twice";
         assert library.availableCount() == 1 : "one book remains available";
+        assert library.booksIssuedTo(101).size() == 1
+            && library.booksIssuedTo(101).get(0).getId() == 1
+            : "member loan list should show the issued book";
+        assert library.booksIssuedTo(102).isEmpty() : "other member has no loans yet";
+        assert issuedOn.plusDays(14).equals(library.dueDate(1))
+            : "due date is 14 days after issue";
+        assert library.dueDate(2) == null : "available book has no due date";
 
         assert library.reserveBook(1, 102) : "issued book can be reserved";
         assert library.reserveBook(1, 103) : "second member joins the queue";
@@ -60,6 +67,8 @@ public class LibraryTest {
         assert library.returnBook(2, issuedOn.plusDays(15)) == 5
             : "one late day costs Rs.5";
         assert library.availableCount() == 2 : "all books are back";
+        assert library.booksIssuedTo(101).isEmpty() : "returned books leave the loan list";
+        assert library.dueDate(2) == null : "due date clears after return";
 
         System.out.println("All LibraryTest checks passed.");
     }

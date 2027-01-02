@@ -8,6 +8,7 @@ By **Rishab Kumar** (ezrishab) — final-year BCA student, CIMAGE Professional C
 - Add, search and list books
 - Search books by author name
 - List overdue books and count available books
+- See which books a member currently holds and each issued book's due date (issue date + 14 days)
 - Register library members
 - Issue a book to a member (with availability check)
 - Reserve an issued book: members join a FIFO reservation queue, duplicate reservations are rejected, and after return the book is held for the first member in the queue

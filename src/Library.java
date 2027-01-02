@@ -10,6 +10,7 @@ public class Library {
     private final Map<Integer, Member> members = new LinkedHashMap<>();
     private final Map<Integer, LocalDate> issueDates = new HashMap<>();
     private final Map<Integer, Queue<Integer>> reservations = new HashMap<>();
+    private final Map<Integer, Integer> borrowers = new HashMap<>();
 
     public void addBook(Book book) { books.put(book.getId(), book); }
     public void addMember(Member member) { members.put(member.getId(), member); }
@@ -33,6 +34,7 @@ public class Library {
         }
         book.setIssued(true);
         issueDates.put(bookId, date);
+        borrowers.put(bookId, memberId);
         return true;
     }
 
@@ -42,6 +44,7 @@ public class Library {
         long days = ChronoUnit.DAYS.between(issueDates.get(bookId), returnDate);
         book.setIssued(false);
         issueDates.remove(bookId);
+        borrowers.remove(bookId);
         return days <= LOAN_DAYS ? 0 : (int) (days - LOAN_DAYS) * FINE_PER_DAY;
     }
 
@@ -79,6 +82,18 @@ public class Library {
             if (days > LOAN_DAYS) result.add(books.get(entry.getKey()));
         }
         return result;
+    }
+
+    public List<Book> booksIssuedTo(int memberId) {
+        List<Book> result = new ArrayList<>();
+        for (Map.Entry<Integer, Integer> entry : borrowers.entrySet())
+            if (entry.getValue() == memberId) result.add(books.get(entry.getKey()));
+        return result;
+    }
+
+    public LocalDate dueDate(int bookId) {
+        LocalDate issuedOn = issueDates.get(bookId);
+        return issuedOn == null ? null : issuedOn.plusDays(LOAN_DAYS);
     }
 
     public long availableCount() {
