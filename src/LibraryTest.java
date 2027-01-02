@@ -63,6 +63,36 @@ public class LibraryTest {
         assert library.returnBook(1, issuedOn.plusDays(16)) == 0
             : "queued borrower returns on time with no fine";
 
+        assert library.issueBook(1, 103, issuedOn.plusDays(17))
+            : "last member in queue borrows next";
+        assert library.returnBook(1, issuedOn.plusDays(18)) == 0
+            : "last queued borrower returns on time";
+        assert library.reservationQueue(1).isEmpty() : "queue is now empty";
+
+        assert library.renewBook(1, issuedOn.plusDays(20)) == null
+            : "available book cannot be renewed";
+        assert library.issueBook(1, 101, issuedOn.plusDays(20))
+            : "book can issue again for renewal checks";
+        assert library.currentFine(1, issuedOn.plusDays(34)) == 0
+            : "no fine on the due date";
+        assert library.currentFine(1, issuedOn.plusDays(36)) == 10
+            : "two late days show a Rs.10 fine before return";
+        assert library.currentFine(2, issuedOn) == -1
+            : "available book has no current fine";
+        assert issuedOn.plusDays(44).equals(library.renewBook(1, issuedOn.plusDays(30)))
+            : "renewal extends the due date by 14 days from today";
+        assert issuedOn.plusDays(44).equals(library.dueDate(1))
+            : "due date reflects the renewal";
+        assert library.reserveBook(1, 102) : "renewed book can be reserved";
+        assert library.renewBook(1, issuedOn.plusDays(31)) == null
+            : "a reserved book cannot be renewed";
+        assert library.returnBook(1, issuedOn.plusDays(44)) == 0
+            : "renewed book returns on its new due date with no fine";
+        assert library.issueBook(1, 102, issuedOn.plusDays(45))
+            : "first in queue borrows after the renewed loan ends";
+        assert library.returnBook(1, issuedOn.plusDays(46)) == 0
+            : "queued borrower returns the renewed book on time";
+
         assert library.issueBook(2, 101, issuedOn) : "second book should issue";
         assert library.returnBook(2, issuedOn.plusDays(15)) == 5
             : "one late day costs Rs.5";

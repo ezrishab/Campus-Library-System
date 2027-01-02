@@ -96,6 +96,23 @@ public class Library {
         return issuedOn == null ? null : issuedOn.plusDays(LOAN_DAYS);
     }
 
+    public LocalDate renewBook(int bookId, LocalDate today) {
+        Book book = books.get(bookId);
+        if (book == null || !book.isIssued()) return null;
+        Queue<Integer> queue = reservations.get(bookId);
+        if (queue != null && !queue.isEmpty()) return null;
+        if (ChronoUnit.DAYS.between(issueDates.get(bookId), today) > LOAN_DAYS) return null;
+        issueDates.put(bookId, today);
+        return today.plusDays(LOAN_DAYS);
+    }
+
+    public int currentFine(int bookId, LocalDate today) {
+        LocalDate issuedOn = issueDates.get(bookId);
+        if (issuedOn == null) return -1;
+        long days = ChronoUnit.DAYS.between(issuedOn, today);
+        return days <= LOAN_DAYS ? 0 : (int) (days - LOAN_DAYS) * FINE_PER_DAY;
+    }
+
     public long availableCount() {
         return books.values().stream().filter(b -> !b.isIssued()).count();
     }

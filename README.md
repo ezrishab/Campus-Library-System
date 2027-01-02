@@ -13,6 +13,7 @@ By **Rishab Kumar** (ezrishab) — final-year BCA student, CIMAGE Professional C
 - Issue a book to a member (with availability check)
 - Reserve an issued book: members join a FIFO reservation queue, duplicate reservations are rejected, and after return the book is held for the first member in the queue
 - Return a book with automatic late-fine calculation (₹5/day after 14 days)
+- Renew an issued book for another 14 days when nobody has reserved it, and check the fine due so far before returning
 - PostgreSQL schema with primary/foreign keys and constraints
 - Plain-Java tests for issue/return rules, reservation queue order, fine boundary and overdue checks (`src/LibraryTest.java`)
 
